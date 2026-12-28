@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "2edb14217c21ba220e440cd8c65e831b394c3666ec381337e6777faf040d1fae",
-      "source": {
-        "revision": "cf66ddce92f1c922b4e634082211fdeceed0394e",
-        "path": "README.md",
-        "sha256": "d53f480f3dd03d4e5970c514ab867f0540a651663453480bd20c9343ca94f2b6",
-        "authors": [
-          "Aabhas Gulati",
-          "Ion Nechita",
-          "Sang-Jun Park"
-        ],
-        "locator": "Section 6, page 44, question 1, first sentence on the square of a single map",
-        "prior_credit": "Singh and Nechita posed the two factor conjecture. Gulati, Nechita and Park distinguish repetition of a single map. The common population theorem in the companion preprint includes all squares through dimension five."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $d\\ge 1$ and every complex-linear map $\\Phi:M_d(\\mathbb C)\\to M_d(\\mathbb C)$ that is PPT and covariant under diagonal orthogonal matrices, is $\\Phi\\circ\\Phi$ entanglement breaking?",
@@ -37,7 +23,45 @@
           "title": "同一对角正交协变的 PPT 映射作用两次是否必定破纠缠？",
           "value": "这个问题可以判定，在各个基向量可独立变号的对称性下，同一噪声过程连续作用两次后能否仍保留纠缠。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Zero dimension is excluded. The zero map satisfies the premises and admits an empty decomposition, even though it does not preserve trace. The identity map in dimension two obeys the sign law but fails the partial transpose test because the swap is negative on the antisymmetric vector.",
+        "correspondence": {
+          "conclusion": "The same linear map occurs twice in the composite. The entries of each tensor summand are products with the first pair of indices in the output factor and the second in the input factor. A finite sum of positive semidefinite products is exactly separability by Lemma 2.6 and the definition of the separable cone.",
+          "correspondence": "Every sign list defines a diagonal orthogonal matrix and all such matrices arise this way. A finite product decomposition can be indexed by Fin r and the entrywise equality reassembles the matrix identity. Conversely the witnesses give that identity entry by entry. A nonbreaking square forces the first iterate to be nonbreaking because postcomposition with a completely positive map preserves separability. The third iterate breaks entanglement by Corollary 4.6, so such a square is exactly what attainment of index three requires.",
+          "definitions": "Lemma 2.6 puts outputs first. At row (a,i) and column (b,j) the Choi entry is the output entry (a,b) on matrix unit (i,j). Swapping only i and j gives the Choi matrix of the map precomposed with transpose. Its positivity and that of the original Choi matrix are precisely complete copositivity and complete positivity.",
+          "hypotheses": "Positive dimension and complex linearity are explicit. Each diagonal entry independently equals one or minus one. The equality for every input is Definition 2.7 in the standard basis.",
+          "reviewer": "site-review-YYfOlHu4u9R8ixseC8rP4_s85_1Vq7_zPVTPkHBaS8Q",
+          "scope": "All finite positive dimensions. No restriction to trace preserving maps, real matrices, or bounded decomposition widths. Different maps and least dimensions for their compositions are outside the question.",
+          "source_statement": "Question 1 first asks for a universal affirmative statement. The introduction describes its negation as attainment of index three. The target takes the polarity of the first sentence."
+        },
+        "dependencies": "The encoding uses Lemma 2.6 and Definition 2.7 for the mathematical correspondence. Mathlib supplies complex matrices, positivity, finite sums and linear maps. The dimension bound and the companion preprint are not premises.",
+        "domains": "Both local factors are complex matrices of the same dimension. Matrix positivity is Hermitian positive semidefiniteness. The number of summands is any natural number.",
+        "evidence": {
+          "audit_sha256": "a91933d76da74132a73a124f68c22d5bac56a50bf63e0076bde69417dd67e93a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "45b9cc89d0baa9966c1e3df4e8b5851752557a501859ad05a9a4110d54df9d8a"
+        },
+        "nonvacuity": "The identity in dimension one satisfies both tests and its Choi matrix is a single product. In larger dimensions the map retaining only diagonal entries also works, with one diagonal matrix unit tensored with itself per coordinate.",
+        "preparer": "site-publication-cf66ddce92f1c922b4e634082211fdeceed0394e",
+        "reviewer": "site-review-YYfOlHu4u9R8ixseC8rP4_s85_1Vq7_zPVTPkHBaS8Q",
+        "source_sha256": "d53f480f3dd03d4e5970c514ab867f0540a651663453480bd20c9343ca94f2b6",
+        "target_digest": "2edb14217c21ba220e440cd8c65e831b394c3666ec381337e6777faf040d1fae"
+      },
+      "source": {
+        "authors": [
+          "Aabhas Gulati",
+          "Ion Nechita",
+          "Sang-Jun Park"
+        ],
+        "locator": "Section 6, page 44, question 1, first sentence on the square of a single map",
+        "path": "README.md",
+        "prior_credit": "Singh and Nechita posed the two factor conjecture. Gulati, Nechita and Park distinguish repetition of a single map. The common population theorem in the companion preprint includes all squares through dimension five.",
+        "revision": "cf66ddce92f1c922b4e634082211fdeceed0394e",
+        "sha256": "d53f480f3dd03d4e5970c514ab867f0540a651663453480bd20c9343ca94f2b6"
+      },
+      "state": "ready",
+      "target_digest": "2edb14217c21ba220e440cd8c65e831b394c3666ec381337e6777faf040d1fae"
     }
   }
 }
