@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every PPT DOC map $\\Phi$",
+      "id": "all",
+      "lean_fragment": "∀ Φ : LocalMatrix d →ₗ[ℂ] LocalMatrix d,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "PPT",
+      "id": "partial",
+      "lean_fragment": "isPPTEndomap Φ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "DOC",
+      "id": "signs",
+      "lean_fragment": "diagonalSignCovariant Φ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\Phi^2$",
+      "id": "twice",
+      "lean_fragment": "Φ.comp Φ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "entanglement breaking",
+      "id": "break",
+      "lean_fragment": "separableChoi (Φ.comp Φ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cf66ddce92f1c922b4e634082211fdeceed0394e",
+  "reading": {
+    "en": {
+      "contribution": "The statement uses output first Choi matrices to express both positivity tests and the finite product decomposition of the square.",
+      "credit": "Singh and Nechita allowed different maps. Gulati, Nechita and Park singled out iteration of one map.",
+      "motivation": "Three applications suffice. Can entanglement survive the second application when the noise process stays fixed?",
+      "statement": "For every integer $d\\ge 1$ and every complex-linear map $\\Phi:M_d(\\mathbb C)\\to M_d(\\mathbb C)$ that is PPT and covariant under diagonal orthogonal matrices, is $\\Phi\\circ\\Phi$ entanglement breaking?",
+      "title": "Does applying the same diagonal orthogonal covariant PPT map twice break entanglement?"
+    },
+    "zh": {
+      "contribution": "表述将输出指标放在前面，用蔡氏矩阵写出两项正性检验和平方映射的有限乘积分解。",
+      "credit": "Singh 和 Nechita 允许两个映射不同。Gulati、Nechita 和 Park 单独提出了迭代同一映射的问题。",
+      "motivation": "作用三次已足以破纠缠。如果噪声过程保持不变，纠缠能否在第二次作用后仍然存在？",
+      "statement": "对任意整数 $d\\ge 1$，若复线性映射 $\\Phi:M_d(\\mathbb C)\\to M_d(\\mathbb C)$ 满足 PPT 条件且对所有对角正交矩阵协变，则同一映射的复合 $\\Phi\\circ\\Phi$ 是否一定破纠缠？",
+      "title": "同一对角正交协变的 PPT 映射作用两次是否必定破纠缠？"
+    }
+  },
+  "repository": "lean4human/L4H-20261228-031430-655C-EntanglementBreakingSquaresOfDiagonalOrthogonalCovariantPPTMaps",
+  "review_scope": {
+    "boundary_cases": "Zero dimension is excluded. The zero map satisfies the premises and admits an empty decomposition, even though it does not preserve trace. The identity map in dimension two obeys the sign law but fails the partial transpose test because the swap is negative on the antisymmetric vector.",
+    "correspondence": {
+      "conclusion": "The same linear map occurs twice in the composite. The entries of each tensor summand are products with the first pair of indices in the output factor and the second in the input factor. A finite sum of positive semidefinite products is exactly separability by Lemma 2.6 and the definition of the separable cone.",
+      "correspondence": "Every sign list defines a diagonal orthogonal matrix and all such matrices arise this way. A finite product decomposition can be indexed by Fin r and the entrywise equality reassembles the matrix identity. Conversely the witnesses give that identity entry by entry. A nonbreaking square forces the first iterate to be nonbreaking because postcomposition with a completely positive map preserves separability. The third iterate breaks entanglement by Corollary 4.6, so such a square is exactly what attainment of index three requires.",
+      "definitions": "Lemma 2.6 puts outputs first. At row (a,i) and column (b,j) the Choi entry is the output entry (a,b) on matrix unit (i,j). Swapping only i and j gives the Choi matrix of the map precomposed with transpose. Its positivity and that of the original Choi matrix are precisely complete copositivity and complete positivity.",
+      "hypotheses": "Positive dimension and complex linearity are explicit. Each diagonal entry independently equals one or minus one. The equality for every input is Definition 2.7 in the standard basis.",
+      "reviewer": "site-review-YYfOlHu4u9R8ixseC8rP4_s85_1Vq7_zPVTPkHBaS8Q",
+      "scope": "All finite positive dimensions. No restriction to trace preserving maps, real matrices, or bounded decomposition widths. Different maps and least dimensions for their compositions are outside the question.",
+      "source_statement": "Question 1 first asks for a universal affirmative statement. The introduction describes its negation as attainment of index three. The target takes the polarity of the first sentence."
+    },
+    "dependencies": "The encoding uses Lemma 2.6 and Definition 2.7 for the mathematical correspondence. Mathlib supplies complex matrices, positivity, finite sums and linear maps. The dimension bound and the companion preprint are not premises.",
+    "domains": "Both local factors are complex matrices of the same dimension. Matrix positivity is Hermitian positive semidefiniteness. The number of summands is any natural number.",
+    "nonvacuity": "The identity in dimension one satisfies both tests and its Choi matrix is a single product. In larger dimensions the map retaining only diagonal entries also works, with one diagonal matrix unit tensored with itself per coordinate.",
+    "preparer": "site-publication-cf66ddce92f1c922b4e634082211fdeceed0394e",
+    "reviewer": "site-review-YYfOlHu4u9R8ixseC8rP4_s85_1Vq7_zPVTPkHBaS8Q",
+    "source_sha256": "d53f480f3dd03d4e5970c514ab867f0540a651663453480bd20c9343ca94f2b6",
+    "target_digest": "2edb14217c21ba220e440cd8c65e831b394c3666ec381337e6777faf040d1fae"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aabhas Gulati",
+      "Ion Nechita",
+      "Sang-Jun Park"
+    ],
+    "locator": "Section 6, page 44, question 1, first sentence on the square of a single map",
+    "path": "README.md",
+    "prior_credit": "Singh and Nechita posed the two factor conjecture. Gulati, Nechita and Park distinguish repetition of a single map. The common population theorem in the companion preprint includes all squares through dimension five.",
+    "revision": "cf66ddce92f1c922b4e634082211fdeceed0394e",
+    "sha256": "d53f480f3dd03d4e5970c514ab867f0540a651663453480bd20c9343ca94f2b6"
+  },
+  "source_digest": "d53f480f3dd03d4e5970c514ab867f0540a651663453480bd20c9343ca94f2b6",
+  "sources": {
+    "README.md": {
+      "sha256": "d53f480f3dd03d4e5970c514ab867f0540a651663453480bd20c9343ca94f2b6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.PosDef\nimport Mathlib.Analysis.Complex.Basic\n\nopen scoped ComplexOrder\n\nabbrev LocalMatrix (d : ℕ) := Matrix (Fin d) (Fin d) ℂ\n\ndef outputChoi {d : ℕ} (Φ : LocalMatrix d →ₗ[ℂ] LocalMatrix d) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  fun a b => Φ (Matrix.single a.2 b.2 1) a.1 b.1\n\ndef isPPTEndomap {d : ℕ} (Φ : LocalMatrix d →ₗ[ℂ] LocalMatrix d) : Prop :=\n  (outputChoi Φ).PosSemidef ∧\n  (show Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ from\n    fun a b => outputChoi Φ (a.1, b.2) (b.1, a.2)).PosSemidef\n\ndef diagonalSignCovariant {d : ℕ} (Φ : LocalMatrix d →ₗ[ℂ] LocalMatrix d) : Prop :=\n  ∀ ε : Fin d → ℂ, (∀ i, ε i = 1 ∨ ε i = -1) →\n    ∀ X : LocalMatrix d,\n      Φ (Matrix.diagonal ε * X * Matrix.diagonal ε) =\n        Matrix.diagonal ε * Φ X * Matrix.diagonal ε\n\ndef separableChoi {d : ℕ} (Φ : LocalMatrix d →ₗ[ℂ] LocalMatrix d) : Prop :=\n  ∃ (r : ℕ) (A B : Fin r → LocalMatrix d),\n    (∀ k, (A k).PosSemidef ∧ (B k).PosSemidef) ∧\n    ∀ a b, outputChoi Φ a b = ∑ k, A k a.1 b.1 * B k a.2 b.2\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d →\n    ∀ Φ : LocalMatrix d →ₗ[ℂ] LocalMatrix d,\n      isPPTEndomap Φ → diagonalSignCovariant Φ → separableChoi (Φ.comp Φ)\n",
+    "state": "preparing",
+    "target_digest": "2edb14217c21ba220e440cd8c65e831b394c3666ec381337e6777faf040d1fae"
+  },
+  "target_id": "proposition"
+}
