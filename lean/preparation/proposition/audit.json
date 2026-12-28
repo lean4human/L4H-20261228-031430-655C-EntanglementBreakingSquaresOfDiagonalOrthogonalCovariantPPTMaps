@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero is excluded as in the usual matrix algebra convention. Dimension one includes the scalar identity and the zero map.",
+      "clause": "all",
+      "conclusion": "The resulting quantification covers each map squared in the same space, rather than compositions of two separately chosen maps.",
+      "definitions": "The local matrix type has independently indexed rows and columns in the fixed basis. Linear maps are over the complex scalar field.",
+      "dependencies": "Linear maps, finite dimensions and the definition of tensor entries are supplied by Mathlib. The formulation needs no quantum channel normalization.",
+      "hypotheses": "The source asks about the cone of PPT DOC maps. Trace preservation and unit preservation are neither imposed nor used.",
+      "nonvacuity": "In dimension one the identity sends the sole matrix unit to itself. Both Choi positivity tests give the scalar one.",
+      "quantifiers": "The assertion is universal in positive integer dimensions and in every complex-linear endomap at that dimension.",
+      "scope_and_credit": "Question 1 of the cited section concerns a single map. The earlier Singh and Nechita conjecture used an arbitrary ordered pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimension-two identity is covariant and completely positive. The partial transpose is the swap, with eigenvalue minus one on the antisymmetric vector.",
+      "clause": "partial",
+      "conclusion": "Transposing the input interchanges the two indices of the matrix unit and leaves the output positions unchanged.",
+      "definitions": "The output-first entry at a and b is the output entry at a first and b first of the matrix unit indexed by a second and b second.",
+      "dependencies": "Definition 2.2 and Lemma 2.6 of the fixed edition turn complete positivity and complete copositivity into exactly these tests.",
+      "hypotheses": "The first matrix must be Hermitian positive semidefinite. The second applies only the input transpose and must separately be Hermitian positive semidefinite.",
+      "nonvacuity": "The zero endomap and the diagonal dephasing map satisfy both positivity requirements. Neither example depends on dimensions being artificially restricted.",
+      "quantifiers": "Both positivity statements refer to the Choi matrix of the same map, over all vectors in the doubled index space.",
+      "scope_and_credit": "The target uses ordinary PPT of linear maps, not the stronger condition of invariance under partial transposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A global sign alone would impose no condition. Flipping one input coordinate in only one flagged block can change the sign of a routed coherence.",
+      "clause": "signs",
+      "conclusion": "The displayed equality is the covariance convention in Definition 2.7. The fixed basis is shared by both applications.",
+      "definitions": "Multiplication on both sides by the diagonal sign matrix gives the sign product on each input and output entry.",
+      "dependencies": "The definition uses the ring operations on matrices and no basis change or group action beyond the stated diagonals.",
+      "hypotheses": "Each diagonal entry is restricted to one or minus one. In this class the diagonal matrix is both its own adjoint and inverse.",
+      "nonvacuity": "The dephasing map leaves the diagonal unchanged under each pair of signs, so it is a nonzero map satisfying the covariance test.",
+      "quantifiers": "The covariance equation quantifies over every independent assignment of a sign to each basis vector and over all matrices X.",
+      "scope_and_credit": "The routing operation in a flagged proof for general PPT maps requires its own covariance check. That restriction is substantive here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the zero map the square is zero. For the scalar identity the square is again that identity.",
+      "clause": "twice",
+      "conclusion": "The composed map is precisely the square in Question 1. An independent Lean calculation also confirms that the square preserves the sign covariance.",
+      "definitions": "LinearMap.comp acts by ordinary composition, so the output of the first application is the input of the second.",
+      "dependencies": "Corollary 4.6 treats three factors. The companion common-population theorem treats two factors with an extra dimension bound.",
+      "hypotheses": "Both applications use the same sign covariance and positivity hypotheses. The target has no second free linear map.",
+      "nonvacuity": "Diagonal dephasing is idempotent, so it gives an elementary nonzero admissible square independently of the general conjecture.",
+      "quantifiers": "The map is chosen once and used twice. The two occurrences share every value, not merely the same dimension.",
+      "scope_and_credit": "The companion two-factor counterexample has different populations. That result has no implication of a square counterexample without a separate construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length zero case gives the zero Choi matrix. The independent Lean boundary calculation verifies this exact case.",
+      "clause": "break",
+      "conclusion": "Finite conic sums of such products express Choi separability, and Lemma 2.6 associates this property with entanglement breaking.",
+      "definitions": "A tensor product entry is the product of the factor entries at the first and second coordinates. The audited Lean equality verifies this identification.",
+      "dependencies": "The formal statement uses finite sums and Mathlib positivity. It relies on the cited Choi characterization to match entanglement breaking in the source.",
+      "hypotheses": "Each factor is a complex positive semidefinite matrix of the original dimension. There is no trace normalization or rank restriction on the factors.",
+      "nonvacuity": "The dephasing Choi matrix is the sum of the diagonal matrix units tensored with themselves, with a summand for each coordinate.",
+      "quantifiers": "The sum has an arbitrary finite length and the factor positivity conditions hold at every term of that sum.",
+      "scope_and_credit": "Neither bounded factor width nor trace preservation is part of entanglement breaking in this question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "45b9cc89d0baa9966c1e3df4e8b5851752557a501859ad05a9a4110d54df9d8a",
+  "repository": "lean4human/L4H-20261228-031430-655C-EntanglementBreakingSquaresOfDiagonalOrthogonalCovariantPPTMaps",
+  "reviewer_operation": "site-review-YYfOlHu4u9R8ixseC8rP4_s85_1Vq7_zPVTPkHBaS8Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The dimension and linear-map quantifiers, both output-first Choi positivity tests, arbitrary independent diagonal signs, repeated use of the very same map, and a finite positive tensor decomposition together account for every part of the stated Question 1. The definitions preserve the fixed basis and all positive dimensions, including the non-trace-preserving zero example.",
+  "source_digest": "d53f480f3dd03d4e5970c514ab867f0540a651663453480bd20c9343ca94f2b6",
+  "target_id": "proposition"
+}
