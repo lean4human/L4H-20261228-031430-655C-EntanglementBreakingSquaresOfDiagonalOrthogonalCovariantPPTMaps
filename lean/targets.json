@@ -9,5 +9,35 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261228-031430-655C-EntanglementBreakingSquaresOfDiagonalOrthogonalCovariantPPTMaps",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2edb14217c21ba220e440cd8c65e831b394c3666ec381337e6777faf040d1fae",
+      "source": {
+        "revision": "cf66ddce92f1c922b4e634082211fdeceed0394e",
+        "path": "README.md",
+        "sha256": "d53f480f3dd03d4e5970c514ab867f0540a651663453480bd20c9343ca94f2b6",
+        "authors": [
+          "Aabhas Gulati",
+          "Ion Nechita",
+          "Sang-Jun Park"
+        ],
+        "locator": "Section 6, page 44, question 1, first sentence on the square of a single map",
+        "prior_credit": "Singh and Nechita posed the two factor conjecture. Gulati, Nechita and Park distinguish repetition of a single map. The common population theorem in the companion preprint includes all squares through dimension five."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge 1$ and every complex-linear map $\\Phi:M_d(\\mathbb C)\\to M_d(\\mathbb C)$ that is PPT and covariant under diagonal orthogonal matrices, is $\\Phi\\circ\\Phi$ entanglement breaking?",
+          "title": "Does applying the same diagonal orthogonal covariant PPT map twice break entanglement?",
+          "value": "A decision would tell us whether repeated use of the same noise process can preserve entanglement for two steps under independent changes of basis signs."
+        },
+        "zh": {
+          "statement": "对任意整数 $d\\ge 1$，若复线性映射 $\\Phi:M_d(\\mathbb C)\\to M_d(\\mathbb C)$ 满足 PPT 条件且对所有对角正交矩阵协变，则同一映射的复合 $\\Phi\\circ\\Phi$ 是否一定破纠缠？",
+          "title": "同一对角正交协变的 PPT 映射作用两次是否必定破纠缠？",
+          "value": "这个问题可以判定，在各个基向量可独立变号的对称性下，同一噪声过程连续作用两次后能否仍保留纠缠。"
+        }
+      }
+    }
+  }
 }
